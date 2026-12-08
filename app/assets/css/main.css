@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@layer base {
+  * {
+    @apply scrollbar-thin scrollbar-thumb-neutral-300 dark:scrollbar-thumb-neutral-700 scrollbar-track-transparent;
+  }
+}
+
+@theme {
+  --font-sans:
+    'Public Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+code,
+pre,
+.editor-layer {
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'calt' 0;
+}
+
+.code-comment-block-e0,
+.code-comment-line-double-slash-e0 {
+  color: var(--color-slate-400);
+  font-style: italic;
+}
+
+.code-keyword-control-e0 {
+  color: var(--color-pink-400);
+  font-weight: 600;
+}
+
+.code-keyword-operator-e0 {
+  color: var(--color-yellow-300);
+  font-weight: 600;
+}
+
+.code-support-function-e0 {
+  color: var(--color-emerald-300);
+  font-weight: 600;
+}
+
+.code-variable-other-e0 {
+  color: var(--color-sky-300);
+  font-weight: 500;
+}
+
+.code-constant-numeric-e0 {
+  color: var(--color-lime-300);
+  font-weight: 600;
+}
+
+.code-constant-language-boolean-e0 {
+  color: var(--color-orange-400);
+  font-weight: 600;
+}
+
+.code-punctuation-definition-bracket-e0,
+.code-punctuation-terminator-statement-e0 {
+  color: var(--color-violet-300);
+  font-weight: 600;
+}
