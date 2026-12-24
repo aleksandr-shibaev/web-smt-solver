@@ -2,15 +2,9 @@
 
 **Live Playground:** [aleksandr-shibaev.github.io/web-smt-solver](https://aleksandr-shibaev.github.io/web-smt-solver)
 
-A declarative constraint language and interactive browser playground for solving systems of arithmetic, bitwise, and logical equations. Instead of writing step-by-step imperative instructions, you define the mathematical conditions that unknown variables must satisfy, and the solver searches for valid values directly in your browser using **interval arithmetic** and **backtracking search**.
+A declarative constraint language and interactive browser playground for solving systems of arithmetic, bitwise, and logical equations. Instead of writing step-by-step imperative instructions, you define the mathematical conditions that unknown variables must satisfy, and the solver searches for valid values directly in your browser.
 
-> **Note:** This project was created exclusively for educational purposes as a playground for exploring interval constraint propagation, SMT-style modeling, and combinatorial optimization.
-
-## How It Works
-
-1. **Fixed-Width Representation:** Numbers are modeled as fixed-width two's complement (or unsigned) binary vectors configured via `size <int> <frac>` (or `size + <int> <frac>` for non-negative values).
-2. **Interval Propagation:** Arithmetic, relational, and conditional constraints are evaluated over numeric bounds to narrow down feasible variable domains before and during branching.
-3. **Backtracking Search & Optimization:** Boolean decisions, bit-level splits, and `binarySearch min/max` directives run locally inside a background **Web Worker** with zero server setup.
+> **Note:** This project was created exclusively for educational purposes
 
 ## Quick Example
 
@@ -28,7 +22,7 @@ size 8 0
 
 ## Web Playground
 
-Run the interactive editor, visual problem generators, and documentation locally:
+Run the interactive editor and documentation locally:
 
 ```bash
 npm install
@@ -37,9 +31,18 @@ npm run dev
 
 ## Documentation
 
-* **[Language Specification](docs/language-spec.md)** — data types, operators, bit access, optimization rules, and configuration directives.
-* **[Examples](docs/examples.md)** — collection of constraint problems and algorithms.
+* **[Language Specification](docs/language-spec.md)** 
+* **[Examples](docs/examples.md)**
 
 ## License
 
 This project is open-source software licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+
+## Third-Party Software
+
+This project includes unofficial custom WebAssembly builds of the following open-source solvers, compiled with Emscripten:
+
+* **[Kissat](https://github.com/arminbiere/kissat)** [`build.sh`](public/libs/wasm/build.sh) [`LICENSE`](public/libs/wasm/LICENSE).
+
+* **[CVC5](https://github.com/cvc5/cvc5)** [`build.sh`](public/libs/cvc5/build.sh) [`LICENSE`](public/libs/cvc5/LICENSE).
+

@@ -35,19 +35,23 @@ const topNavItems = computed(() => [
     icon: 'i-lucide-code-2',
     to: examplesItems.value[0]?.path || '/examples/max-sat',
     active: activeTab.value === 'examples'
-  },
+  }
+  /*
   {
     label: 'Drafts',
     icon: 'i-lucide-layout-grid',
     to: `/drafts/${DRAFT_CHUNKS[0]?.id || 'sudoku-visual'}`,
     active: activeTab.value === 'drafts'
   },
+  */
+  /*
   {
     label: 'SMT-LIB Solver',
     icon: 'i-lucide-binary',
     to: '/smt-lib',
     active: activeTab.value === 'smt-lib'
   }
+    */
 ])
 
 const sidebarNavItems = computed(() => {

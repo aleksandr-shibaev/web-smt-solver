@@ -1,8 +1,8 @@
 # E0 Equation Language Specification & Reference
 
-**E0 Equation Language** is a declarative domain-specific language (DSL) designed for constraint satisfaction and equation solving. The solver engine is built on **interval arithmetic** combined with a **backtracking search** for boolean variables.
+**E0 Equation Language** is a declarative language designed for constraint satisfaction and equation solving.
 
-> **Note:** This project was created exclusively for educational purposes. Because it relies on interval narrowing and backtracking, performance is naturally slower on problems involving heavy modular arithmetic or complex bitwise operations.
+> **Note:** This project was created exclusively for educational purposes.
 
 ---
 
@@ -18,7 +18,7 @@
 8. [Optimization (Binary Search)](#8-optimization-binary-search)
 9. [Code Generators](#9-code-generators)
 10. [Configuration & Strict Mode](#10-configuration--strict-mode)
-11. [Advanced Examples](#11-advanced-examples)
+11. [Examples](#11-advanced-examples)
 
 ---
 
@@ -171,7 +171,7 @@ b > 1
 
 ## 4. Binary Operators
 
-Notation: `n` — number, `b` — boolean. Higher precedence values bind tighter.
+Notation: `n` — number, `b` — boolean.
 
 ```text
 // Syntax              Precedence   Description
@@ -375,7 +375,7 @@ x > y == b
 
 ---
 
-## 11. Advanced Examples
+## 11. Examples
 
 ### HELLO
 
@@ -437,7 +437,7 @@ b:8 == false  // b is positive
 size 8 0
 ```
 
-### Unsatisfiable Prime Check
+### Prime Check
 
 ```text
 // Returns false: 97 is a prime number

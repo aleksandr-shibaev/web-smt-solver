@@ -1,21 +1,20 @@
 import SolverWorker from './solver.worker.js?worker'
 import { WORKER_EVENTS } from './workerEvents.js'
+import { SOLVER_TYPES } from './solverTypes.js'
 
-/**
- * @typedef {Object} SolverCallbacks
- * @property {(msg: string) => void} [onProgress] - Invoked on each progress step
- * @property {(result: any) => void} [onSuccess] - Invoked when calculations complete successfully
- * @property {(error: any) => void} [onFailure] - Invoked on solver error or worker crash
- */
 export class SolverWrapper {
   #worker = null
 
-  /**
-   * Runs calculations in a background thread
-   * @param {string} code - Source code in E0 language
-   * @param {SolverCallbacks} [callbacks] - Event handler callbacks
-   */
-  solve(code, { onProgress, onSuccess, onFailure } = {}) {
+  solve(
+    code,
+    {
+      solverType = SOLVER_TYPES.KISSAT,
+      baseUrl = document.baseURI,
+      onProgress,
+      onSuccess,
+      onFailure
+    } = {}
+  ) {
     this.terminate()
 
     try {
@@ -45,7 +44,8 @@ export class SolverWrapper {
 
       this.#worker.postMessage({
         code,
-        baseUrl: window.location.href
+        solverType,
+        baseUrl
       })
     } catch (err) {
       this.terminate()

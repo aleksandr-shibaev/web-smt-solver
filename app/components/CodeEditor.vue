@@ -2,6 +2,9 @@
 import { useCodeHighlighter } from '../composables/useCodeHighlighter.js'
 import { useEprotoSolver } from '../composables/useEprotoSolver.js'
 import { SOLVER_TYPES } from '../../shared/domain/solverTypes.js'
+import ConvertModal from './ConvertModal.vue'
+
+const isConvertOpen = ref(false)
 
 const props = defineProps({
   code: { type: String, required: true },
@@ -29,8 +32,37 @@ const { isCalculating, progressMsg, solve, stop } = useEprotoSolver({
   onFinish: (payload) => emit('solved', payload)
 })
 
+const solverItems = [
+  {
+    shortLabel: 'Kissat (WASM)',
+    label: 'Kissat (WASM)',
+    description: 'converts to .eproto and solves with kissat',
+    value: SOLVER_TYPES.KISSAT
+  },
+  {
+    shortLabel: 'cvc5 (WASM)',
+    label: 'cvc5 (WASM)',
+    description: 'QF_BV, custom WASM trimmed build cvc5',
+    value: SOLVER_TYPES.CVC5
+  },
+  {
+    shortLabel: 'JS Interval',
+    label: 'Built-in JS Solver',
+    description: 'Interval arithmetic based solver',
+    value: SOLVER_TYPES.BUILTIN
+  }
+]
+
+const selectedSolver = ref(SOLVER_TYPES.KISSAT)
+
+const currentSolverLabel = computed(() => {
+  return (
+    solverItems.find((item) => item.value === selectedSolver.value)?.shortLabel || 'Select solver'
+  )
+})
+
 const handleSolve = () => {
-  solve(sourceCode.value, { solverType: SOLVER_TYPES.BUILTIN })
+  solve(sourceCode.value, { solverType: selectedSolver.value })
 }
 
 const handleStop = () => stop()
@@ -81,6 +113,34 @@ watch(highlightedCode, () => {
       </span>
 
       <div class="flex items-center justify-end gap-2 min-w-0 flex-1">
+        <UButton
+          color="neutral"
+          variant="outline"
+          size="sm"
+          icon="i-lucide-arrow-left-right"
+          :disabled="isCalculating"
+          label="Convert"
+          class="font-mono min-w-8 shrink"
+          :ui="{ label: 'truncate', leadingIcon: 'shrink-0' }"
+          @click="isConvertOpen = true"
+        />
+
+        <USelect
+          v-model="selectedSolver"
+          :items="solverItems"
+          value-key="value"
+          size="sm"
+          icon="i-lucide-cpu"
+          :disabled="isCalculating"
+          aria-label="Select SMT solver"
+          class="w-44 min-w-20 shrink font-mono"
+          :ui="{ content: 'min-w-max' }"
+        >
+          <template #default>
+            <span class="truncate">{{ currentSolverLabel }}</span>
+          </template>
+        </USelect>
+
         <UButton
           v-if="isCalculating"
           color="error"
@@ -159,6 +219,8 @@ watch(highlightedCode, () => {
       />
     </div>
   </div>
+
+  <ConvertModal v-model:open="isConvertOpen" :source-code="sourceCode" />
 </template>
 
 <style scoped>

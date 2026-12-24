@@ -113,7 +113,7 @@ export function useEprotoSolver({ onStart, onFinish } = {}) {
     })
   }
 
-  const solve = (code, { solverType = SOLVER_TYPES.BUILTIN } = {}) =>
+  const solve = (code, { solverType = SOLVER_TYPES.KISSAT } = {}) =>
     executeWorker(code, { solverType })
 
   const stop = () => {

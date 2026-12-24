@@ -2,6 +2,9 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/content', '@nuxt/eslint'],
   css: ['~/assets/css/main.css'],
+  devServer: {
+    loadingTemplate: () => '<div>starting...</div>'
+  },
 
   colorMode: {
     preference: 'dark',
@@ -10,11 +13,13 @@ export default defineNuxtConfig({
   },
 
   icon: {
-    provider: 'iconify',
-    serverBundle: false,
+    fallbackToApi: false,
     clientBundle: {
-      scan: true
-    }
+      scan: true,
+    },
+    serverBundle: {
+      collections: ['lucide', 'simple-icons']
+    },
   },
 
   app: {
